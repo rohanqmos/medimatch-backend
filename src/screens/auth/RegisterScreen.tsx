@@ -19,8 +19,10 @@ import { Button, Input, ErrorMessage, Loading } from '../../components/common';
 import { Validators } from '../../utils/validators';
 import { COLORS, SPACING, FONT_SIZES, BORDER_RADIUS } from '../../constants/theme';
 import { RegisterCredentials } from '../../types/auth.types';
+import { useNavigation } from '@react-navigation/native';
 
-const RegisterScreen: React.FC<any> = ({ navigation }) => {
+const RegisterScreen: React.FC<any> = () => {
+  const navigation = useNavigation<any>();
   const { register, isLoading, error, clearError } = useAuth();
   const [credentials, setCredentials] = useState<RegisterCredentials>({
     email: '',
@@ -73,6 +75,8 @@ const RegisterScreen: React.FC<any> = ({ navigation }) => {
 
     try {
       await register(credentials);
+      // Navigate to profile setup after registration
+      navigation.navigate('BasicInfo');
     } catch (err) {
       // Error handled by context
     }
@@ -196,7 +200,7 @@ const RegisterScreen: React.FC<any> = ({ navigation }) => {
           {/* Login Link */}
           <View style={styles.loginContainer}>
             <Text style={styles.loginText}>Already have an account? </Text>
-            <TouchableOpacity onPress={() => navigation.navigate('login')}>
+            <TouchableOpacity onPress={() => navigation.navigate('Login')}>
               <Text style={styles.loginLink}>Login here</Text>
             </TouchableOpacity>
           </View>

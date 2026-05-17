@@ -18,8 +18,10 @@ import { Validators } from '../../utils/validators';
 import { COLORS, SPACING, FONT_SIZES } from '../../constants/theme';
 import { AuthService } from '../../services/auth/auth.service';
 import { Logger } from '../../utils/logger';
+import { useNavigation } from '@react-navigation/native';
 
-const ForgotPasswordScreen: React.FC<any> = ({ navigation }) => {
+const ForgotPasswordScreen: React.FC<any> = () => {
+  const navigation = useNavigation<any>();
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -71,7 +73,7 @@ const ForgotPasswordScreen: React.FC<any> = ({ navigation }) => {
 
             <Button
               title="Back to Login"
-onPress={() => navigation.navigate('login')}
+              onPress={() => navigation.navigate('Login')}
               size="large"
               style={styles.button}
             />
@@ -139,7 +141,7 @@ onPress={() => navigation.navigate('login')}
           />
 
           <TouchableOpacity
-            onPress={() => navigation.navigate('login')}
+            onPress={() => navigation.navigate('Login')}
             style={styles.loginLink}
           >
             <Text style={styles.loginLinkText}>Back to Login</Text>

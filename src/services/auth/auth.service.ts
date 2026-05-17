@@ -171,8 +171,8 @@ export class AuthService {
   }
 
   /**
-   * Initialize auth - check if user is already logged in
-   */
+    * Initialize auth - check if user is already logged in
+    */
   static async initializeAuth(): Promise<{
     isLoading: boolean;
     userToken: string | null;
@@ -195,6 +195,18 @@ export class AuthService {
         isLoading: false,
         userToken: null,
       };
+    }
+  }
+
+  /**
+   * Update user profile
+   */
+  static async updateProfile(profileData: any): Promise<any> {
+    try {
+      const response = await AuthApi.updateProfile(profileData);
+      return response;
+    } catch (error) {
+      throw error;
     }
   }
 }

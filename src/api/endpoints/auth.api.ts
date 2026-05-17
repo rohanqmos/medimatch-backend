@@ -112,4 +112,16 @@ export class AuthApi {
       throw error;
     }
   }
+
+  static async updateProfile(profileData: any): Promise<any> {
+    try {
+      const response = await apiClient.put(
+        ENV.ENDPOINTS.UPDATE_USER_PROFILE,
+        profileData
+      );
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
 }

@@ -17,6 +17,7 @@ import {
 import { Button } from '../../components/common';
 import ImageCarousel from '../../components/ImageCarousel';
 import { COLORS, SPACING, FONT_SIZES, BORDER_RADIUS, SHADOWS } from '../../constants/theme';
+import { useNavigation } from '@react-navigation/native';
 
 const { width, height } = Dimensions.get('window');
 
@@ -28,7 +29,9 @@ const carouselImages = [
   require('../../assets/images/sample3.jpg'),
 ];
 
-const WelcomeScreen: React.FC<any> = ({ navigation }) => {
+const WelcomeScreen: React.FC<any> = () => {
+  const navigation = useNavigation<any>();
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" backgroundColor={COLORS.WHITE} />
@@ -80,7 +83,7 @@ const WelcomeScreen: React.FC<any> = ({ navigation }) => {
           {/* Create Profile Button */}
           <Button
             title="Create Profile"
-            onPress={() => navigation.navigate('register')}
+            onPress={() => navigation.navigate('BasicInfo')}
             variant="primary"
             size="large"
             style={styles.createButton}
@@ -97,7 +100,7 @@ const WelcomeScreen: React.FC<any> = ({ navigation }) => {
           <Text style={styles.loginPrompt}>Already a member?</Text>
           <Button
             title="Login"
-            onPress={() => navigation.navigate('login')}
+            onPress={() => navigation.navigate('Login')}
             variant="outline"
             size="large"
             style={styles.loginButton}
@@ -339,6 +342,32 @@ const styles = StyleSheet.create({
   createButton: {
     marginTop: SPACING.MD,
     marginBottom: SPACING.SM,
+  },
+  linkButton: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: BORDER_RADIUS.MD,
+    backgroundColor: COLORS.PRIMARY,
+    paddingVertical: SPACING.LG,
+  },
+  linkButtonText: {
+    color: COLORS.WHITE,
+    fontSize: FONT_SIZES.LG,
+    fontWeight: '600',
+  },
+  linkButtonOutline: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: BORDER_RADIUS.MD,
+    borderWidth: 1,
+    borderColor: COLORS.PRIMARY,
+    paddingVertical: SPACING.LG,
+    backgroundColor: COLORS.WHITE,
+  },
+  linkButtonOutlineText: {
+    color: COLORS.PRIMARY,
+    fontSize: FONT_SIZES.LG,
+    fontWeight: '600',
   },
 
   // Divider

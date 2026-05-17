@@ -19,8 +19,10 @@ import { Button, Input, ErrorMessage, Loading } from '../../components/common';
 import { Validators } from '../../utils/validators';
 import { COLORS, SPACING, FONT_SIZES, BORDER_RADIUS } from '../../constants/theme';
 import { LoginCredentials } from '../../types/auth.types';
+import { useNavigation } from '@react-navigation/native';
 
-const LoginScreen: React.FC<any> = ({ navigation }) => {
+const LoginScreen: React.FC<any> = () => {
+  const navigation = useNavigation<any>();
   const { login, isLoading, error, clearError } = useAuth();
   const [credentials, setCredentials] = useState<LoginCredentials>({
     email: '',
@@ -114,7 +116,7 @@ const LoginScreen: React.FC<any> = ({ navigation }) => {
           {/* Forgot Password Link */}
           <TouchableOpacity
             style={styles.forgotContainer}
-            onPress={() => navigation.navigate('forgot-password', {})}
+            onPress={() => navigation.navigate('ForgotPassword')}
           >
             <Text style={styles.forgotText}>Forgot Password?</Text>
           </TouchableOpacity>
@@ -139,7 +141,7 @@ const LoginScreen: React.FC<any> = ({ navigation }) => {
           {/* Create Account Link */}
           <View style={styles.signupContainer}>
             <Text style={styles.signupText}>Don't have an account? </Text>
-            <TouchableOpacity onPress={() => navigation.navigate('register')}>
+            <TouchableOpacity onPress={() => navigation.navigate('Register')}>
               <Text style={styles.signupLink}>Create one</Text>
             </TouchableOpacity>
           </View>

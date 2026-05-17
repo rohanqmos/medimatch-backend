@@ -6,6 +6,7 @@
 import React from 'react';
 import { StatusBar } from 'react-native';
 import { AuthProvider } from './src/context/AuthContext';
+import { ProfileProvider } from './src/context/ProfileContext';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { COLORS } from './src/constants/theme';
 
@@ -18,7 +19,9 @@ export default function App() {
         translucent={false}
       />
       <AuthProvider>
-        <RootNavigator />
+        <ProfileProvider>
+          <RootNavigator />
+        </ProfileProvider>
       </AuthProvider>
     </>
   );

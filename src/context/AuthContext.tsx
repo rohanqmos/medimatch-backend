@@ -16,6 +16,7 @@ interface AuthContextType extends AuthState {
   register: (credentials: RegisterCredentials) => Promise<void>;
   logout: () => Promise<void>;
   clearError: () => void;
+  updateProfile: (profileData: any) => Promise<void>;
 }
 
 const initialState: AuthState = {
@@ -182,12 +183,22 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     dispatch({ type: 'CLEAR_ERROR' });
   }, []);
 
+  const updateProfile = useCallback(async (profileData: any) => {
+    try {
+      await AuthService.updateProfile(profileData);
+      // Optionally refresh user data
+    } catch (error: any) {
+      throw error;
+    }
+  }, []);
+
   const value: AuthContextType = {
     ...state,
     login,
     register,
     logout,
     clearError,
+    updateProfile,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
