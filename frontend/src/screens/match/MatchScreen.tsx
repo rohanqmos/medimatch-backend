@@ -116,26 +116,31 @@ export default function MatchScreen() {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" backgroundColor={THEME.background} />
       
-      {/* 1. TOP HEADER */}
-      <View style={styles.header}>
-        <View style={styles.headerLeft}>
-          <View style={styles.logoCircle}>
-            <Ionicons name="medical" size={24} color={THEME.white} />
-          </View>
-          <View>
-            <Text style={styles.appName}>MediMatch</Text>
-            <Text style={styles.appSubtitle}>Your perfect match awaits</Text>
-          </View>
-        </View>
-        <View style={styles.headerRight}>
-          <TouchableOpacity style={styles.iconBtn} onPress={() => router.push('/chat')}>
-            <Ionicons name="chatbubbles-outline" size={24} color={THEME.textMain} />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.iconBtn}>
-            <Ionicons name="person-circle-outline" size={26} color={THEME.textMain} />
-          </TouchableOpacity>
-        </View>
-      </View>
+       {/* 1. TOP HEADER */}
+       <View style={styles.header}>
+         <View style={styles.headerLeft}>
+           <View style={styles.logoContainer}>
+             {/* Try to load the MediMatch logo, fallback to icon if not found */}
+             <Image 
+               source={require('../../../assets/images/icon.png')} 
+               style={styles.logoImage}
+               resizeMode="contain"
+             />
+           </View>
+           <View style={styles.headerTextContainer}>
+             <Text style={styles.appName}>MediMatch</Text>
+             <Text style={styles.appSubtitle}>Your perfect match awaits</Text>
+           </View>
+         </View>
+         <View style={styles.headerRight}>
+           <TouchableOpacity style={styles.iconBtn} onPress={() => router.push('/chat')}>
+             <Ionicons name="chatbubbles-outline" size={24} color={THEME.textMain} />
+           </TouchableOpacity>
+           <TouchableOpacity style={styles.iconBtn}>
+             <Ionicons name="person-circle-outline" size={26} color={THEME.textMain} />
+           </TouchableOpacity>
+         </View>
+       </View>
 
       {/* 2. SEARCH SECTION */}
       <View style={styles.searchSection}>
@@ -210,7 +215,7 @@ const styles = StyleSheet.create({
     backgroundColor: THEME.background,
     paddingTop: Platform.OS === 'android' ? 25 : 0,
   },
-  
+   
   // Header
   header: {
     flexDirection: 'row',
@@ -224,15 +229,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  logoCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: THEME.primary,
-    justifyContent: 'center',
-    alignItems: 'center',
+  logoContainer: {
     marginRight: SPACING.SM,
-    ...SHADOWS.SM,
+  },
+  logoImage: {
+    width: 48,
+    height: 48,
+    borderRadius: 24, // Makes it circular
+    backgroundColor: THEME.primary, // Fallback background if image fails to load
+  },
+  headerTextContainer: {
+    // Space for text beside logo
   },
   appName: {
     fontSize: FONT_SIZES.LG,

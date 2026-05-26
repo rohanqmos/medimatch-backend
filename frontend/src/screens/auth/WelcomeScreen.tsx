@@ -9,6 +9,7 @@ import {
   SafeAreaView,
   View,
   Text,
+  Image,
   StyleSheet,
   Dimensions,
   StatusBar,
@@ -61,13 +62,20 @@ const WelcomeScreen: React.FC<any> = () => {
 
         {/* ==================== BOTTOM HALF - CONTENT SECTION ==================== */}
         <View style={styles.contentSection}>
-          {/* App Name */}
-          <Text style={styles.appName}>MediMatch</Text>
+         {/* App Name */}
+           <Text style={styles.appName}>MediMatch</Text>
 
-          {/* Subtitle */}
-          <Text style={styles.subtitle}>
-            The trusted matrimony platform for healthcare professionals
-          </Text>
+           {/* Logo */}
+           <Image
+            source={require('../../../assets/images/icon.png')} 
+             style={styles.logo}
+             resizeMode="contain"
+           />
+
+           {/* Subtitle */}
+           <Text style={styles.subtitle}>
+             The trusted matrimony platform for healthcare professionals
+           </Text>
 
           {/* Tagline highlights */}
           <View style={styles.taglineContainer}>
@@ -289,14 +297,20 @@ const styles = StyleSheet.create({
     paddingTop: SPACING.LG,
     paddingBottom: SPACING.MD,
   },
-  appName: {
-    fontSize: 36,
-    fontWeight: '900',
-    color: COLORS.PRIMARY,
-    textAlign: 'center',
-    marginTop: SPACING.SM,
-    letterSpacing: 0.5,
-  },
+   appName: {
+     fontSize: 36,
+     fontWeight: '900',
+     color: COLORS.PRIMARY,
+     textAlign: 'center',
+     marginTop: SPACING.SM,
+     letterSpacing: 0.5,
+   },
+   logo: {
+     width: 100,
+     height: 100,
+     alignSelf: 'center',
+     marginVertical: 12,
+   },
   subtitle: {
     fontSize: FONT_SIZES.BASE,
     color: COLORS.TEXT_SECONDARY,
