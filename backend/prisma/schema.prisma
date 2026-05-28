@@ -1,28 +1,31 @@
 generator client {
   provider = "prisma-client-js"
+  output   = "../node_modules/@prisma/client"
 }
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model User {
-  id           String   @id @default(uuid())
-  mobileNumber String   @unique
-  isVerified   Boolean  @default(false)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id            Int      @id @default(autoincrement())
+  fullName      String
+  mobileNumber  String   @unique
+  email         String?  @unique
+  password      String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
-  profile      Profile?
-  photos       Photo[]
+  profile       Profile?
+  photos        Photo[]
 }
 
 model Profile {
-  id               String   @id @default(uuid())
-  userId           String   @unique
+  id               Int      @id @default(autoincrement())
+  userId           Int      @unique
   user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
-  fullName         String?
+   
   gender           String?
   dateOfBirth      DateTime?
   height           Float?
@@ -36,17 +39,17 @@ model Profile {
   state            String?
   country          String?
   aboutMe          String?
-  
+   
   profileCompleted Boolean  @default(false)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 }
 
 model Photo {
-  id        String   @id @default(uuid())
-  userId    String
+  id        Int      @id @default(autoincrement())
+  userId    Int
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
+   
   imageUrl  String
   isPrimary Boolean  @default(false)
   createdAt DateTime @default(now())

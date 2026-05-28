@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { AuthTokenPayload } from '../models/auth.model';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'medimatch-secret-key-2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'medimatch_secret_key';
 
 export interface AuthRequest extends Request {
   userId?: string;

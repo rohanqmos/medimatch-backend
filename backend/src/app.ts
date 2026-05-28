@@ -5,6 +5,7 @@ import { json, urlencoded } from 'express';
 import authRoutes from './routes/auth.routes';
 import userRoutes from './routes/user.routes';
 import matchRoutes from './routes/match.routes';
+import profileRoutes from './routes/profile.routes';
 import healthRoutes from './routes/healthRoutes';
 import { errorHandler } from './middleware/errorHandler';
 
@@ -20,6 +21,7 @@ app.use(urlencoded({ extended: false }));
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/matches', matchRoutes);
+app.use('/api/profile', profileRoutes);
 app.use('/api', healthRoutes);
 
 app.use(errorHandler);

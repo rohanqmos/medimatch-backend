@@ -1,9 +1,7 @@
 import { Request, Response } from 'express';
 import {
   findUserById,
-  findUserByEmail,
   createOrUpdateUser,
-  USERS,
 } from '../utils/store';
 import { UserProfileModel } from '../models';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
@@ -112,9 +110,10 @@ export const uploadPhotos = (req: AuthRequest, res: Response): void => {
 
     // Mock: return photo URLs from body
     const photoUrls = req.body.photoUrls || [];
+    const existingPhotos = user.photos || [];
     const updated = createOrUpdateUser({
       ...user,
-      photos: [...user.photos, ...photoUrls].slice(0, 12),
+      photos: [...existingPhotos, ...photoUrls].slice(0, 12),
     } as UserProfileModel);
 
     res.status(200).json({

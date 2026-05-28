@@ -1,13 +1,15 @@
 /**
  * In-memory data store (mock database)
- * Replace with real DB (PostgreSQL/Prisma/MongoDB) in production
+ * TODO: Replace with real DB (PostgreSQL/Prisma) in production - already done via auth.service.ts
  */
 
 import {
-  UserProfileModel,
   ProfileCompletion,
   MatchRecord,
-  OtpRecord,
+} from '../models';
+
+import {
+  UserProfileModel,
 } from '../models';
 
 /**
@@ -26,11 +28,6 @@ const EMAIL_INDEX: Map<string, string> = new Map();
 const PHONE_INDEX: Map<string, string> = new Map();
 
 /**
- * OTP store
- */
-export const OTP_STORE: Map<string, OtpRecord> = new Map();
-
-/**
  * Profile completion snapshots
  */
 export const PROFILE_COMPLETION: Map<string, ProfileCompletion> = new Map();
@@ -38,7 +35,7 @@ export const PROFILE_COMPLETION: Map<string, ProfileCompletion> = new Map();
 /**
  * Like/Pass stores
  */
-export const LIKES: Map<string, string[]> = new Map(); // likerId → targetId[]
+export const LIKES: Map<string, string[]> = new Map();
 export const SUPER_LIKES: Map<string, string[]> = new Map();
 export const PASSES: Map<string, string[]> = new Map();
 export const CONNECTIONS: Map<string, { matchedAt: string }[]> = new Map();
